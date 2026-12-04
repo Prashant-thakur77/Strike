@@ -238,7 +238,11 @@
       "2026-11-30-sTSLA-CSP-A2.json",
       "2026-11-30-sTSLA-CSP-A2.md",
       "2026-11-30-sTSLA-CSP.json",
-      "2026-11-30-sTSLA-CSP.md"
+      "2026-11-30-sTSLA-CSP.md",
+      "2026-12-04-sTSLA-CC.json",
+      "2026-12-04-sTSLA-CC.md",
+      "2026-12-04-sTSLA-CSP.json",
+      "2026-12-04-sTSLA-CSP.md"
     ],
     "docs/agent-log/arbitrum-sepolia": [
       "2026-09-30-sTSLA-CC.json",
