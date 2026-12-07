@@ -1,0 +1,1243 @@
+{
+  "version": 1,
+  "action": "propose",
+  "date": "2026-12-07",
+  "chainTimeIso": "2026-12-07T15:31:07.000Z",
+  "chain": {
+    "id": 421614,
+    "name": "Arbitrum Sepolia",
+    "explorer": "https://sepolia.arbiscan.io"
+  },
+  "agent": {
+    "agentId": "1",
+    "signer": "0x4fd9565bf8C0Bda9bBdF2Add233d19c64e50AC6f"
+  },
+  "vault": {
+    "address": "0x02B701210aA006CEAbd389dBc32af0047B1B9bbe",
+    "symbol": "sTSLA-CSP",
+    "name": "Strike TSLA Cash-Secured Put",
+    "kind": "cash-secured-put",
+    "underlying": "TSLA",
+    "collateral": "30",
+    "collateralAsset": "USDG",
+    "epochState": "Idle",
+    "mandate": {
+      "minDeltaBps": 1000,
+      "maxDeltaBps": 3500,
+      "minPremiumBps": 9500,
+      "minYieldBps": 5,
+      "maxShareSoldBps": 8000,
+      "minTenor": 86400,
+      "maxTenor": 691200,
+      "summary": "|delta| 0.10-0.35, premium >= 95% of fair value, yield >= 0.05% of collateral, size <= 80% of capacity, tenor 1-8 days"
+    }
+  },
+  "market": {
+    "spot": "365.7633",
+    "sigma": 0.6,
+    "source": "epoch-open snapshot",
+    "openedAtIso": "2026-12-07T15:31:29.000Z",
+    "oracleStatus": "Ok",
+    "marketOpen": true
+  },
+  "decision": {
+    "strategy": "default",
+    "targetDeltaBps": 2000,
+    "premiumBps": 10000,
+    "reasoning": "Target 0.20 delta: far enough out of the money that the stock rarely gets called away, close enough to earn a meaningful premium. Price at 100% of Black-Scholes fair value.",
+    "notes": [],
+    "planner": {
+      "kind": "rule",
+      "model": "default",
+      "label": "rule: default"
+    },
+    "candidates": [
+      {
+        "source": "ladder",
+        "targetDeltaBps": 500,
+        "premiumBps": 10000,
+        "ok": false,
+        "reason": "DeltaOutOfBand",
+        "strike": "329.59",
+        "fairValue": "0.5057",
+        "premium": "0.5057",
+        "yieldBps": 15.34,
+        "delta": 0.05,
+        "size": "0.072817743256773566",
+        "capacity": "0.091022179070966958",
+        "chosen": false,
+        "failedRule": {
+          "rule": "DeltaOutOfBand",
+          "measured": "|delta| 0.05",
+          "limit": "0.10 to 0.35"
+        },
+        "explanation": "The option's |delta| is outside the mandate's delta band. |delta| is 0.0500; the band is 0.10 to 0.35. Move the strike closer to spot. Proposing it anyway would be rejected on-chain and slash the agent's bond."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 1000,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "337.42",
+        "fairValue": "1.1496",
+        "premium": "1.1496",
+        "yieldBps": 34.07,
+        "delta": 0.1,
+        "size": "0.071127971074625096",
+        "capacity": "0.08890996384328137",
+        "chosen": false,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 1500,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "342.8",
+        "fairValue": "1.8899",
+        "premium": "1.8899",
+        "yieldBps": 55.13,
+        "delta": 0.15,
+        "size": "0.070011668611435239",
+        "capacity": "0.087514585764294049",
+        "chosen": false,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 2000,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "347.14",
+        "fairValue": "2.7205",
+        "premium": "2.7205",
+        "yieldBps": 78.37,
+        "delta": 0.2,
+        "size": "0.069136371492769487",
+        "capacity": "0.086420464365961859",
+        "chosen": true,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 2500,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "350.9",
+        "fairValue": "3.6391",
+        "premium": "3.6391",
+        "yieldBps": 103.71,
+        "delta": 0.2499,
+        "size": "0.068395554288971216",
+        "capacity": "0.085494442861214021",
+        "chosen": false,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 3000,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "354.32",
+        "fairValue": "4.6532",
+        "premium": "4.6532",
+        "yieldBps": 131.33,
+        "delta": 0.3,
+        "size": "0.06773538044705351",
+        "capacity": "0.084669225558816888",
+        "chosen": false,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 3500,
+        "premiumBps": 10000,
+        "ok": true,
+        "reason": "None",
+        "strike": "357.51",
+        "fairValue": "5.764",
+        "premium": "5.764",
+        "yieldBps": 161.23,
+        "delta": 0.3499,
+        "size": "0.067130989342955441",
+        "capacity": "0.083913736678694302",
+        "chosen": false,
+        "failedRule": null,
+        "explanation": "Inside the mandate: the contract would accept this proposal."
+      },
+      {
+        "source": "ladder",
+        "targetDeltaBps": 4000,
+        "premiumBps": 10000,
+        "ok": false,
+        "reason": "DeltaOutOfBand",
+        "strike": "360.57",
+        "fairValue": "6.9862",
+        "premium": "6.9862",
+        "yieldBps": 193.76,
+        "delta": 0.3999,
+        "size": "0.066561277976537148",
+        "capacity": "0.083201597470671436",
+        "chosen": false,
+        "failedRule": {
+          "rule": "DeltaOutOfBand",
+          "measured": "|delta| 0.3999",
+          "limit": "0.10 to 0.35"
+        },
+        "explanation": "The option's |delta| is outside the mandate's delta band. |delta| is 0.3999; the band is 0.10 to 0.35. Move the strike further out of the money. Proposing it anyway would be rejected on-chain and slash the agent's bond."
+      }
+    ],
+    "pipeline": [
+      {
+        "stage": "market",
+        "attempt": 1,
+        "verdict": "pass",
+        "summary": "Go: all 6 checks passed.",
+        "inputs": {
+          "vault": "0x02B701210aA006CEAbd389dBc32af0047B1B9bbe",
+          "underlying": {
+            "symbol": "TSLA",
+            "address": "0x2EbdbAe172d733f96F9742A7e319e311E552BF37"
+          },
+          "ignoreSession": false,
+          "mcpSpot": "365.7633"
+        },
+        "output": {
+          "go": true,
+          "reasons": ["all 6 checks passed"],
+          "codes": [],
+          "checks": [
+            {
+              "check": "session",
+              "ok": true,
+              "measured": "NYSE open (closes Mon 7 Dec 21:00 UTC)",
+              "limit": "the NYSE regular session (openEpoch and buy revert outside it)",
+              "code": "MARKET_CLOSED"
+            },
+            {
+              "check": "feed-status",
+              "ok": true,
+              "measured": "StockOracle.status: Ok",
+              "limit": "a valid price from a feed and token that are not paused",
+              "code": "FEED_UNUSABLE"
+            },
+            {
+              "check": "feed-fresh",
+              "ok": true,
+              "measured": "last print 2 min old (Mon 7 Dec 15:29 UTC)",
+              "limit": "at most 25.0 h old (feedConfig.maxPriceAge)",
+              "code": "FEED_STALE"
+            },
+            {
+              "check": "corporate-action",
+              "ok": true,
+              "measured": "none: uiMultiplier equals newUIMultiplier and no change took effect within the grace window",
+              "limit": "no ERC-8056 multiplier change pending or within 24.0 h of taking effect",
+              "code": "CORPORATE_ACTION_PENDING"
+            },
+            {
+              "check": "sequencer",
+              "ok": true,
+              "measured": "not provided: no sequencer uptime feed is configured on this chain's StockOracle (sequencerFeed is the zero address); the contract skips the check too",
+              "limit": "up and past its grace period, when a sequencer feed is configured (the contract skips the check without one)",
+              "code": "SEQUENCER_DOWN"
+            },
+            {
+              "check": "sigma-bounds",
+              "ok": true,
+              "measured": "sigma 60.0% a year",
+              "limit": "20% to 200% (EpochManager.underlyings minSigma, maxSigma)",
+              "code": "SIGMA_OUT_OF_BOUNDS"
+            }
+          ],
+          "contradictions": [
+            {
+              "between": ["testnet MirrorFeed latest round", "mainnet Chainlink latest round"],
+              "agree": true,
+              "measured": "the mirror has the mainnet's latest print ($365.7633 at Mon 7 Dec 15:29 UTC)",
+              "limit": "the mirror at most 30 min behind mainnet"
+            },
+            {
+              "between": ["pricer sigma (EpochManager)", "realised volatility (10 daily mainnet closes)"],
+              "agree": true,
+              "measured": "sigma 60.0% against realised 76.8% a year",
+              "limit": "neither more than 2x the other"
+            },
+            {
+              "between": ["MCP vault_state spot", "StockOracle.status price"],
+              "agree": true,
+              "measured": "$365.7633 against $365.7633",
+              "limit": "within 0.01%"
+            }
+          ],
+          "sessionWaived": false,
+          "chainTimeIso": "2026-12-07T15:31:07Z",
+          "underlying": {
+            "symbol": "TSLA",
+            "address": "0x2EbdbAe172d733f96F9742A7e319e311E552BF37"
+          },
+          "spot": {
+            "price": "365.7633",
+            "status": "Ok",
+            "updatedAtIso": "2026-12-07T15:29:36Z",
+            "ageSeconds": 91,
+            "maxAgeSeconds": 90000
+          },
+          "sigma": {
+            "value": 0.6,
+            "min": 0.2,
+            "max": 2,
+            "source": "EpochManager.underlyings(token).sigma",
+            "realised": {
+              "value": 0.7677256827551736,
+              "closes": [
+                {
+                  "closeIso": "2026-11-19T21:00:00.000Z",
+                  "price": 375.075075
+                },
+                {
+                  "closeIso": "2026-11-20T21:00:00.000Z",
+                  "price": 346.51499999
+                },
+                {
+                  "closeIso": "2026-11-23T21:00:00.000Z",
+                  "price": 384.4
+                },
+                {
+                  "closeIso": "2026-11-24T21:00:00.000Z",
+                  "price": 386.37625
+                },
+                {
+                  "closeIso": "2026-11-25T21:00:00.000Z",
+                  "price": 381.83499999
+                },
+                {
+                  "closeIso": "2026-11-27T18:00:00.000Z",
+                  "price": 399.3095
+                },
+                {
+                  "closeIso": "2026-11-30T21:00:00.000Z",
+                  "price": 414.6825
+                },
+                {
+                  "closeIso": "2026-12-01T21:00:00.000Z",
+                  "price": 423.02625
+                },
+                {
+                  "closeIso": "2026-12-02T21:00:00.000Z",
+                  "price": 427.00745
+                },
+                {
+                  "closeIso": "2026-12-03T21:00:00.000Z",
+                  "price": 424.0405
+                },
+                {
+                  "closeIso": "2026-12-04T21:00:00.000Z",
+                  "price": 412.3545
+                }
+              ],
+              "returns": 10
+            }
+          },
+          "session": {
+            "open": true,
+            "nextOpenIso": "2026-12-08T14:30:00Z",
+            "nextCloseIso": "2026-12-07T21:00:00Z"
+          },
+          "corporateAction": {
+            "provided": true,
+            "pending": false,
+            "effectiveAtIso": null
+          },
+          "sequencer": {
+            "provided": false,
+            "reason": "no sequencer uptime feed is configured on this chain's StockOracle (sequencerFeed is the zero address); the contract skips the check too"
+          },
+          "mainnet": {
+            "chainId": 4663,
+            "feed": "0x4A1166a659A55625345e9515b32adECea5547C38",
+            "roundId": "18446744073709554255",
+            "price": "365.7633",
+            "updatedAt": 1796657376
+          }
+        },
+        "sources": [
+          {
+            "kind": "mcp",
+            "name": "vault_state"
+          },
+          {
+            "kind": "contract",
+            "name": "StockOracle.status",
+            "address": "0x8B89A4dE3d8E74888e0135CCBeE5eE00Df36bA9F"
+          },
+          {
+            "kind": "contract",
+            "name": "StockOracle.feedConfig",
+            "address": "0x8B89A4dE3d8E74888e0135CCBeE5eE00Df36bA9F"
+          },
+          {
+            "kind": "contract",
+            "name": "StockOracle.isMarketOpen",
+            "address": "0x8B89A4dE3d8E74888e0135CCBeE5eE00Df36bA9F"
+          },
+          {
+            "kind": "contract",
+            "name": "StockOracle.sequencerFeed",
+            "address": "0x8B89A4dE3d8E74888e0135CCBeE5eE00Df36bA9F"
+          },
+          {
+            "kind": "contract",
+            "name": "EpochManager.underlyings",
+            "address": "0xB8Ed17588AB022d8f84b8305d784Fa01478Cb7F0"
+          },
+          {
+            "kind": "contract",
+            "name": "MarketCalendar.isTradingDay",
+            "address": "0xefD1121ef13F1187F9ac9A54076DFa09A586d31D"
+          },
+          {
+            "kind": "contract",
+            "name": "MarketCalendar.sessionOf",
+            "address": "0xefD1121ef13F1187F9ac9A54076DFa09A586d31D"
+          },
+          {
+            "kind": "contract",
+            "name": "ERC-8056 uiMultiplier, newUIMultiplier, effectiveAt",
+            "address": "0x2EbdbAe172d733f96F9742A7e319e311E552BF37"
+          },
+          {
+            "kind": "contract",
+            "name": "MirrorFeed.latestRoundData",
+            "address": "0x85B92cF975E3cf9Ad44c0664d6aF67f358360FFA"
+          },
+          {
+            "kind": "contract",
+            "name": "Chainlink latestRoundData",
+            "address": "0x4A1166a659A55625345e9515b32adECea5547C38",
+            "chainId": 4663
+          }
+        ],
+        "by": "rule",
+        "durationMs": 4750
+      },
+      {
+        "stage": "risk",
+        "attempt": 1,
+        "verdict": "pass",
+        "summary": "8 rungs dry-run, 6 inside the mandate; greeks and stress from the risk engine at 0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531.",
+        "inputs": {
+          "vault": "0x02B701210aA006CEAbd389dBc32af0047B1B9bbe",
+          "premiumBps": 10000,
+          "mandate": "|delta| 0.10-0.35, premium >= 95% of fair value, yield >= 0.05% of collateral, size <= 80% of capacity, tenor 1-8 days",
+          "sigma": 0.6
+        },
+        "output": {
+          "isCall": false,
+          "spot": "365.7633",
+          "sigma": 0.6,
+          "chainTimeIso": "2026-12-07T15:31:07.000Z",
+          "expiryIso": "2026-12-11T21:00:00.000Z",
+          "tenorSeconds": 365333,
+          "premiumBps": 10000,
+          "engine": {
+            "address": "0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531",
+            "via": "EpochManager.pricer()"
+          },
+          "shocks": "spot moves of -30% to +30% in 5% steps (RiskLens.defaultShocks)",
+          "rows": [
+            {
+              "targetDeltaBps": 500,
+              "premiumBps": 10000,
+              "ok": false,
+              "reason": "DeltaOutOfBand",
+              "failedRule": {
+                "rule": "DeltaOutOfBand",
+                "measured": "|delta| 0.05",
+                "limit": "0.10 to 0.35"
+              },
+              "strike": "329.59",
+              "size": "0.072817743256773566",
+              "capacity": "0.091022179070966958",
+              "fairValue": "0.5057",
+              "premium": "0.5057",
+              "yieldBps": 15.34,
+              "delta": 0.05,
+              "greeks": {
+                "delta": -0.05000173774231997,
+                "gamma": 0.004366447873036212,
+                "vega": 4.060336999261228,
+                "theta": -0.2880767273168617
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "5.356159",
+                "shareOfCollateral": 0.22317330622895115,
+                "premiumIncomeUsd": "0.036824"
+              },
+              "breakEven": "329.0843",
+              "breakEvenDistance": 0.10028070066078261,
+              "exerciseProbability": 0.05702394084835186
+            },
+            {
+              "targetDeltaBps": 1000,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "337.42",
+              "size": "0.071127971074625096",
+              "capacity": "0.08890996384328137",
+              "fairValue": "1.1496",
+              "premium": "1.1496",
+              "yieldBps": 34.07,
+              "delta": 0.1,
+              "greeks": {
+                "delta": -0.10004983073526205,
+                "gamma": 0.007432560501158794,
+                "vega": 6.911499067345524,
+                "theta": -0.4903637389055902
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "5.788799",
+                "shareOfCollateral": 0.2411999585086835,
+                "premiumIncomeUsd": "0.081769"
+              },
+              "breakEven": "336.2704",
+              "breakEvenDistance": 0.08063384161286827,
+              "exerciseProbability": 0.11186137471922063
+            },
+            {
+              "targetDeltaBps": 1500,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "342.8",
+              "size": "0.070011668611435239",
+              "capacity": "0.087514585764294049",
+              "fairValue": "1.8899",
+              "premium": "1.8899",
+              "yieldBps": 55.13,
+              "delta": 0.15,
+              "greeks": {
+                "delta": -0.1500272552415079,
+                "gamma": 0.009872152384572909,
+                "vega": 9.180062777562421,
+                "theta": -0.6513159971708495
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.074611",
+                "shareOfCollateral": 0.253108780630105,
+                "premiumIncomeUsd": "0.132315"
+              },
+              "breakEven": "340.9101",
+              "breakEvenDistance": 0.06794886200993926,
+              "exerciseProbability": 0.16559061776628153
+            },
+            {
+              "targetDeltaBps": 2000,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "347.14",
+              "size": "0.069136371492769487",
+              "capacity": "0.086420464365961859",
+              "fairValue": "2.7205",
+              "premium": "2.7205",
+              "yieldBps": 78.37,
+              "delta": 0.2,
+              "greeks": {
+                "delta": -0.20003343909631452,
+                "gamma": 0.011853595154583538,
+                "vega": 11.022596027684218,
+                "theta": -0.7820418331702171
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.298717",
+                "shareOfCollateral": 0.2624465345393789,
+                "premiumIncomeUsd": "0.188085"
+              },
+              "breakEven": "344.4195",
+              "breakEvenDistance": 0.058354132303596463,
+              "exerciseProbability": 0.21860220741479627
+            },
+            {
+              "targetDeltaBps": 2500,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "350.9",
+              "size": "0.068395554288971216",
+              "capacity": "0.085494442861214021",
+              "fairValue": "3.6391",
+              "premium": "3.6391",
+              "yieldBps": 103.71,
+              "delta": 0.2499,
+              "greeks": {
+                "delta": -0.24993912403921484,
+                "gamma": 0.013451577681953288,
+                "vega": 12.508551607302916,
+                "theta": -0.8874688507780343
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.488391",
+                "shareOfCollateral": 0.27034964377315474,
+                "premiumIncomeUsd": "0.248898"
+              },
+              "breakEven": "347.2609",
+              "breakEvenDistance": 0.050585720327873306,
+              "exerciseProbability": 0.27089706463313407
+            },
+            {
+              "targetDeltaBps": 3000,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "354.32",
+              "size": "0.06773538044705351",
+              "capacity": "0.084669225558816888",
+              "fairValue": "4.6532",
+              "premium": "4.6532",
+              "yieldBps": 131.33,
+              "delta": 0.3,
+              "greeks": {
+                "delta": -0.2999686006679077,
+                "gamma": 0.014719137777150488,
+                "vega": 13.687249098482972,
+                "theta": -0.9710962235349083
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.657419",
+                "shareOfCollateral": 0.27739244186046513,
+                "premiumIncomeUsd": "0.315186"
+              },
+              "breakEven": "349.6668",
+              "breakEvenDistance": 0.044007969088205534,
+              "exerciseProbability": 0.3227898146985017
+            },
+            {
+              "targetDeltaBps": 3500,
+              "premiumBps": 10000,
+              "ok": true,
+              "reason": "None",
+              "failedRule": null,
+              "strike": "357.51",
+              "size": "0.067130989342955441",
+              "capacity": "0.083913736678694302",
+              "fairValue": "5.764",
+              "premium": "5.764",
+              "yieldBps": 161.23,
+              "delta": 0.3499,
+              "greeks": {
+                "delta": -0.349858739108042,
+                "gamma": 0.01567882196212175,
+                "vega": 14.579654393850698,
+                "theta": -1.0344114599245349
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.812163",
+                "shareOfCollateral": 0.2838401443316271,
+                "premiumIncomeUsd": "0.386943"
+              },
+              "breakEven": "351.746",
+              "breakEvenDistance": 0.03832341845122251,
+              "exerciseProbability": 0.3740587010590819
+            },
+            {
+              "targetDeltaBps": 4000,
+              "premiumBps": 10000,
+              "ok": false,
+              "reason": "DeltaOutOfBand",
+              "failedRule": {
+                "rule": "DeltaOutOfBand",
+                "measured": "|delta| 0.3999",
+                "limit": "0.10 to 0.35"
+              },
+              "strike": "360.57",
+              "size": "0.066561277976537148",
+              "capacity": "0.083201597470671436",
+              "fairValue": "6.9862",
+              "premium": "6.9862",
+              "yieldBps": 193.76,
+              "delta": 0.3999,
+              "greeks": {
+                "delta": -0.39985295275458826,
+                "gamma": 0.016354530705974545,
+                "vega": 15.207992414403336,
+                "theta": -1.0789913951965315
+              },
+              "stress": {
+                "worstShock": -0.3,
+                "worstSpot": "256.03431",
+                "worstLossUsd": "6.958029",
+                "shareOfCollateral": 0.2899178800232965,
+                "premiumIncomeUsd": "0.46501"
+              },
+              "breakEven": "353.5838",
+              "breakEvenDistance": 0.03329885748515506,
+              "exerciseProbability": 0.4249881859420663
+            }
+          ],
+          "rejections": {
+            "DeltaOutOfBand": 2
+          }
+        },
+        "sources": [
+          {
+            "kind": "mcp",
+            "name": "risk_check"
+          },
+          {
+            "kind": "contract",
+            "name": "IRiskEngine.greeks",
+            "address": "0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531"
+          },
+          {
+            "kind": "contract",
+            "name": "IRiskEngine.scenarioLoss",
+            "address": "0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531"
+          },
+          {
+            "kind": "sdk",
+            "name": "normCdf (model probability of exercise)"
+          }
+        ],
+        "by": "rule",
+        "durationMs": 12348
+      },
+      {
+        "stage": "planner",
+        "attempt": 1,
+        "verdict": "pass",
+        "summary": "The rung at the profile's 0.20 delta, which the contract's dry run accepts.",
+        "inputs": {
+          "profile": "default",
+          "desiredDeltaBps": 2000,
+          "premiumBps": 10000,
+          "ladderRungs": 8
+        },
+        "output": {
+          "targetDeltaBps": 2000,
+          "premiumBps": 10000,
+          "desiredDeltaBps": 2000,
+          "strike": "347.14",
+          "size": "0.069136371492769487",
+          "from": "ladder",
+          "reason": "The rung at the profile's 0.20 delta, which the contract's dry run accepts.",
+          "considered": [
+            {
+              "targetDeltaBps": 2000,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 0,
+              "selected": true
+            },
+            {
+              "targetDeltaBps": 1500,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 500,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 2500,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 500,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 1000,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 1000,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 3000,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 1000,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 500,
+              "ok": false,
+              "reason": "DeltaOutOfBand",
+              "distanceBps": 1500,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 3500,
+              "ok": true,
+              "reason": "None",
+              "distanceBps": 1500,
+              "selected": false
+            },
+            {
+              "targetDeltaBps": 4000,
+              "ok": false,
+              "reason": "DeltaOutOfBand",
+              "distanceBps": 2000,
+              "selected": false
+            }
+          ]
+        },
+        "sources": [
+          {
+            "kind": "sdk",
+            "name": "profile default"
+          }
+        ],
+        "by": "rule",
+        "durationMs": 0
+      },
+      {
+        "stage": "critic",
+        "attempt": 1,
+        "verdict": "pass",
+        "summary": "All 5 rules pass.",
+        "inputs": {
+          "plan": {
+            "targetDeltaBps": 2000,
+            "premiumBps": 10000,
+            "desiredDeltaBps": 2000,
+            "strike": "347.14",
+            "size": "0.069136371492769487",
+            "from": "ladder",
+            "reason": "The rung at the profile's 0.20 delta, which the contract's dry run accepts.",
+            "considered": [
+              {
+                "targetDeltaBps": 2000,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 0,
+                "selected": true
+              },
+              {
+                "targetDeltaBps": 1500,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 500,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 2500,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 500,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 1000,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 1000,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 3000,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 1000,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 500,
+                "ok": false,
+                "reason": "DeltaOutOfBand",
+                "distanceBps": 1500,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 3500,
+                "ok": true,
+                "reason": "None",
+                "distanceBps": 1500,
+                "selected": false
+              },
+              {
+                "targetDeltaBps": 4000,
+                "ok": false,
+                "reason": "DeltaOutOfBand",
+                "distanceBps": 2000,
+                "selected": false
+              }
+            ]
+          },
+          "attempt": 1,
+          "profile": "default",
+          "marketGo": true
+        },
+        "output": {
+          "proposal": {
+            "targetDeltaBps": 2000,
+            "premiumBps": 10000,
+            "strike": "347.14",
+            "size": "0.069136371492769487",
+            "expiryIso": "2026-12-11T21:00:00.000Z"
+          },
+          "modifications": [],
+          "rules": [
+            {
+              "priority": "P0",
+              "code": "MARKET_NO_GO",
+              "value": 0,
+              "threshold": 0,
+              "rule": "market",
+              "ok": true,
+              "applicable": true,
+              "measured": "go",
+              "limit": "the market analyst's go"
+            },
+            {
+              "priority": "P1",
+              "code": "MANDATE_REJECTED",
+              "value": null,
+              "threshold": null,
+              "rule": "mandate",
+              "ok": true,
+              "applicable": true,
+              "measured": "previewProposal accepts it (None)",
+              "limit": "every rule of the vault's mandate"
+            },
+            {
+              "priority": "P2",
+              "code": "CUSHION_TOO_THIN",
+              "value": 0.058354132303596463,
+              "threshold": 0.03228958050412579,
+              "rule": "cushion",
+              "ok": true,
+              "applicable": true,
+              "measured": "break-even $344.4195 is 5.8% below spot $365.7633; the worst ±30% move (-30%) would cost $6.298717, 26.2% of the collateral, against $0.188085 of premium",
+              "limit": "at least 3.2% (0.5 x the 6.5% one-sigma move to expiry)"
+            },
+            {
+              "priority": "P3",
+              "code": "ANALYSIS_DRIFT",
+              "value": 0,
+              "threshold": 0.005,
+              "rule": "drift",
+              "ok": true,
+              "applicable": true,
+              "measured": "strike $347.14 in the risk table, $347.14 now (0.00%); spot $365.7633 then, $365.7633 now (0.00%)",
+              "limit": "both within 0.5%"
+            },
+            {
+              "priority": "P4",
+              "code": "YIELD_MISMATCH",
+              "value": 0.000013298849052775263,
+              "threshold": 0.02,
+              "rule": "yield",
+              "ok": true,
+              "applicable": true,
+              "measured": "risk_check reports 0.78% of collateral; rebuilt from fair value $2.7205 x 100% over $347.14 it is 0.78%; the risk table had 0.78% for this rung",
+              "limit": "within 2% of the rebuilt yield and 10% of the table's"
+            }
+          ],
+          "veto": [],
+          "exact": {
+            "targetDeltaBps": 2000,
+            "premiumBps": 10000,
+            "ok": true,
+            "reason": "None",
+            "failedRule": null,
+            "strike": "347.14",
+            "size": "0.069136371492769487",
+            "capacity": "0.086420464365961859",
+            "fairValue": "2.7205",
+            "premium": "2.7205",
+            "yieldBps": 78.37,
+            "delta": 0.2,
+            "greeks": {
+              "delta": -0.20003343909631452,
+              "gamma": 0.011853595154583538,
+              "vega": 11.022596027684218,
+              "theta": -0.7820418331702171
+            },
+            "stress": {
+              "worstShock": -0.3,
+              "worstSpot": "256.03431",
+              "worstLossUsd": "6.298717",
+              "shareOfCollateral": 0.2624465345393789,
+              "premiumIncomeUsd": "0.188085"
+            },
+            "breakEven": "344.4195",
+            "breakEvenDistance": 0.058354132303596463,
+            "exerciseProbability": 0.21860220741479627
+          },
+          "confidence": {
+            "worthlessProbability": 0.7813977925852037,
+            "kind": "model odds",
+            "basis": "Black-Scholes N(d2), risk-neutral with a zero rate, at the pricer's sigma 60.0% and 4.23 days to expiry: model odds, not a forecast and not self-reported"
+          }
+        },
+        "sources": [
+          {
+            "kind": "mcp",
+            "name": "risk_check"
+          },
+          {
+            "kind": "contract",
+            "name": "IRiskEngine.greeks",
+            "address": "0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531"
+          },
+          {
+            "kind": "contract",
+            "name": "IRiskEngine.scenarioLoss",
+            "address": "0x57cfa61b190c1e80d6E8b1549B8acF1bc505A531"
+          }
+        ],
+        "by": "rule",
+        "durationMs": 1526
+      },
+      {
+        "stage": "contract",
+        "attempt": 1,
+        "verdict": "pass",
+        "summary": "Accepted: series 26735235057732450780911192142949671763692769557195038729906320641562934856606 on sale.",
+        "inputs": {
+          "vault": "0x02B701210aA006CEAbd389dBc32af0047B1B9bbe",
+          "targetDeltaBps": 2000,
+          "size": "0.069136371492769487",
+          "premiumBps": 10000,
+          "expiryIso": "2026-12-11T21:00:00.000Z",
+          "preflight": {
+            "proposalDigest": "0xe5243ecb84391cb95782d37cbf152db967db7cab367f6b5e1e935369198454b9",
+            "checks": [
+              {
+                "check": "binding",
+                "code": "PAYLOAD_MISMATCH",
+                "ok": true,
+                "measured": "the payload is the critic's proposal (digest 0xe5243ecb…)",
+                "limit": "exactly the delta, premium factor and size the critic passed"
+              },
+              {
+                "check": "approval-age",
+                "code": "APPROVAL_EXPIRED",
+                "ok": true,
+                "measured": "the critic passed it 0.0 s ago",
+                "limit": "at most 120 s"
+              },
+              {
+                "check": "live-only",
+                "code": "DRY_RUN_FLAG_ON_SEND",
+                "ok": true,
+                "measured": "no dry-run-only flag",
+                "limit": "--ignore-session never goes with a send"
+              }
+            ]
+          }
+        },
+        "output": {
+          "submitted": true,
+          "accepted": true,
+          "reason": "None",
+          "seriesId": "26735235057732450780911192142949671763692769557195038729906320641562934856606",
+          "strike": "347.14",
+          "size": "0.069136371492769487",
+          "slashed": "0",
+          "txHash": "0xfa0e517caaad0d784bc04eab0dc0a78dbe52afd8993804cc7a90861f7b27b1a6",
+          "openTxHash": "0xbbaf2541635077e7bcbe4a41f1864b8b6ae3ee5d0978ace131c564b584b519c8"
+        },
+        "sources": [
+          {
+            "kind": "mcp",
+            "name": "propose_epoch"
+          }
+        ],
+        "by": "contract",
+        "durationMs": 5054
+      }
+    ],
+    "alternatives": [
+      {
+        "name": "chosen strike",
+        "taken": true,
+        "available": true,
+        "targetDeltaBps": 2000,
+        "premiumBps": 10000,
+        "strike": "347.14",
+        "size": "0.069136371492769487",
+        "premiumPerOption": "2.7205",
+        "premiumIncomeUsd": "0.188085",
+        "breakEven": "344.4195",
+        "exerciseProbability": 0.21860220741479627,
+        "stressLossUsd": "6.298717",
+        "source": "the critic's exact dry run and risk engine read"
+      },
+      {
+        "name": "kept cash",
+        "taken": false,
+        "available": true,
+        "targetDeltaBps": null,
+        "premiumBps": null,
+        "strike": null,
+        "size": "0",
+        "premiumPerOption": null,
+        "premiumIncomeUsd": "0",
+        "breakEven": null,
+        "exerciseProbability": null,
+        "stressLossUsd": "0",
+        "source": "no option sold: no premium, no payout"
+      },
+      {
+        "name": "half size",
+        "taken": false,
+        "available": true,
+        "targetDeltaBps": 2000,
+        "premiumBps": 10000,
+        "strike": "347.14",
+        "size": "0.034568",
+        "premiumPerOption": "2.7205",
+        "premiumIncomeUsd": "0.094043",
+        "breakEven": "344.4195",
+        "exerciseProbability": 0.21860220741479627,
+        "stressLossUsd": "3.149358",
+        "source": "the chosen strike at half the size: premium and stress loss halved"
+      },
+      {
+        "name": "one step nearer",
+        "taken": false,
+        "available": true,
+        "targetDeltaBps": 2500,
+        "premiumBps": 10000,
+        "strike": "350.9",
+        "size": "0.068395554288971216",
+        "premiumPerOption": "3.6391",
+        "premiumIncomeUsd": "0.248898",
+        "breakEven": "347.2609",
+        "exerciseProbability": 0.27089706463313407,
+        "stressLossUsd": "6.488391",
+        "source": "the risk table's 0.25 delta rung at 100% of fair value"
+      },
+      {
+        "name": "one step farther",
+        "taken": false,
+        "available": true,
+        "targetDeltaBps": 1500,
+        "premiumBps": 10000,
+        "strike": "342.8",
+        "size": "0.070011668611435239",
+        "premiumPerOption": "1.8899",
+        "premiumIncomeUsd": "0.132315",
+        "breakEven": "340.9101",
+        "exerciseProbability": 0.16559061776628153,
+        "stressLossUsd": "6.074611",
+        "source": "the risk table's 0.15 delta rung at 100% of fair value"
+      }
+    ],
+    "confidence": {
+      "worthlessProbability": 0.7813977925852037,
+      "kind": "model odds",
+      "basis": "Black-Scholes N(d2), risk-neutral with a zero rate, at the pricer's sigma 60.0% and 4.23 days to expiry: model odds, not a forecast and not self-reported"
+    },
+    "contradictions": [
+      {
+        "between": ["testnet MirrorFeed latest round", "mainnet Chainlink latest round"],
+        "agree": true,
+        "measured": "the mirror has the mainnet's latest print ($365.7633 at Mon 7 Dec 15:29 UTC)",
+        "limit": "the mirror at most 30 min behind mainnet"
+      },
+      {
+        "between": ["pricer sigma (EpochManager)", "realised volatility (10 daily mainnet closes)"],
+        "agree": true,
+        "measured": "sigma 60.0% against realised 76.8% a year",
+        "limit": "neither more than 2x the other"
+      },
+      {
+        "between": ["MCP vault_state spot", "StockOracle.status price"],
+        "agree": true,
+        "measured": "$365.7633 against $365.7633",
+        "limit": "within 0.01%"
+      }
+    ]
+  },
+  "dryRun": {
+    "ok": true,
+    "reason": "None",
+    "explanation": "Inside the mandate: the contract would accept this proposal.",
+    "optionType": "put",
+    "strike": "347.14",
+    "delta": 0.2,
+    "targetDeltaBps": 2000,
+    "expiryIso": "2026-12-11T21:00:00.000Z",
+    "size": "0.069136371492769487",
+    "capacity": "0.086420464365961859",
+    "premiumBps": 10000,
+    "fairValue": "2.7205",
+    "yieldBps": 78.37
+  },
+  "transactions": [
+    {
+      "label": "openEpoch",
+      "hash": "0xbbaf2541635077e7bcbe4a41f1864b8b6ae3ee5d0978ace131c564b584b519c8",
+      "url": "https://sepolia.arbiscan.io/tx/0xbbaf2541635077e7bcbe4a41f1864b8b6ae3ee5d0978ace131c564b584b519c8"
+    },
+    {
+      "label": "proposeByDelta",
+      "hash": "0xfa0e517caaad0d784bc04eab0dc0a78dbe52afd8993804cc7a90861f7b27b1a6",
+      "url": "https://sepolia.arbiscan.io/tx/0xfa0e517caaad0d784bc04eab0dc0a78dbe52afd8993804cc7a90861f7b27b1a6"
+    },
+    {
+      "label": "DecisionLog.record",
+      "hash": "0x0fcd0d514c2589a8982d332fec950ea5b4320a2c0fafe73dafb230fed770b1b6",
+      "url": "https://sepolia.arbiscan.io/tx/0x0fcd0d514c2589a8982d332fec950ea5b4320a2c0fafe73dafb230fed770b1b6"
+    }
+  ],
+  "result": {
+    "status": "accepted",
+    "summary": "Accepted: series 26735235057732450780911192142949671763692769557195038729906320641562934856606 is on sale (strike $347.14, |delta| 0.2, expiry 2026-12-11T21:00:00.000Z).",
+    "seriesId": "26735235057732450780911192142949671763692769557195038729906320641562934856606",
+    "strike": "347.14",
+    "expiryIso": "2026-12-11T21:00:00.000Z",
+    "size": "0.069136371492769487"
+  },
+  "trackRecord": {
+    "agentId": "1",
+    "status": "Active",
+    "active": true,
+    "accepted": 21,
+    "rejected": 1,
+    "strikes": 1,
+    "maxStrikes": 3,
+    "bond": "50",
+    "settledEpochs": 19,
+    "cumulativePnl": "-23.094564",
+    "claimableFees": "0"
+  },
+  "anchor": {
+    "contract": "0x60E947b8d2c2C34b95d88d02F0A06AeFb6Ccd04C",
+    "recordHash": "0x66e685c6033eb66a7b3bb1655be68975d73d0345327b0c37da9ea38d273c9276",
+    "uri": "https://github.com/Prashant-thakur77/Strike/blob/main/docs/agent-log/arbitrum-sepolia/2026-12-07-sTSLA-CSP.json",
+    "epoch": 11,
+    "txHash": "0x0fcd0d514c2589a8982d332fec950ea5b4320a2c0fafe73dafb230fed770b1b6"
+  }
+}
