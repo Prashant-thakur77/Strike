@@ -450,7 +450,11 @@
       "2026-12-07-sTSLA-CC.json",
       "2026-12-07-sTSLA-CC.md",
       "2026-12-07-sTSLA-CSP.json",
-      "2026-12-07-sTSLA-CSP.md"
+      "2026-12-07-sTSLA-CSP.md",
+      "2026-12-11-sTSLA-CC.json",
+      "2026-12-11-sTSLA-CC.md",
+      "2026-12-11-sTSLA-CSP.json",
+      "2026-12-11-sTSLA-CSP.md"
     ],
     "docs/agent-log/dry-runs": [
       "2026-10-03-sTSLA-CSP-as-if-open-claude-dry-run-2.json",
