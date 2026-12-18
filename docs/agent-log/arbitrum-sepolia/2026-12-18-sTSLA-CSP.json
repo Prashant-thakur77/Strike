@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "action": "settle",
+  "date": "2026-12-18",
+  "chainTimeIso": "2026-12-18T22:15:29.000Z",
+  "chain": {
+    "id": 421614,
+    "name": "Arbitrum Sepolia",
+    "explorer": "https://sepolia.arbiscan.io"
+  },
+  "agent": {
+    "agentId": "1",
+    "signer": "0x4fd9565bf8C0Bda9bBdF2Add233d19c64e50AC6f"
+  },
+  "vault": {
+    "address": "0x02B701210aA006CEAbd389dBc32af0047B1B9bbe",
+    "symbol": "sTSLA-CSP",
+    "name": "Strike TSLA Cash-Secured Put",
+    "kind": "cash-secured-put",
+    "underlying": "TSLA",
+    "collateral": "30",
+    "collateralAsset": "USDG",
+    "epochState": "Selling",
+    "mandate": {
+      "minDeltaBps": 1000,
+      "maxDeltaBps": 3500,
+      "minPremiumBps": 9500,
+      "minYieldBps": 5,
+      "maxShareSoldBps": 8000,
+      "minTenor": 86400,
+      "maxTenor": 691200,
+      "summary": "|delta| 0.10-0.35, premium >= 95% of fair value, yield >= 0.05% of collateral, size <= 80% of capacity, tenor 1-8 days"
+    }
+  },
+  "market": {
+    "spot": "364.866",
+    "sigma": 0.6,
+    "source": "epoch-open snapshot",
+    "openedAtIso": "2026-12-14T15:21:59.000Z",
+    "oracleStatus": "StalePrice",
+    "marketOpen": false
+  },
+  "decision": null,
+  "dryRun": null,
+  "transactions": [
+    {
+      "label": "settle",
+      "hash": "0x501adb586272ec6f012a13cc54a8c3f6fae6de80d9dd6ff9fe9c92ac8b8e4438",
+      "url": "https://sepolia.arbiscan.io/tx/0x501adb586272ec6f012a13cc54a8c3f6fae6de80d9dd6ff9fe9c92ac8b8e4438"
+    },
+    {
+      "label": "DecisionLog.record",
+      "hash": "0x8a7eb39ca65f07308e5b8040ffb38e6f32caae2c9255f30fe83eeb0e21cf300e",
+      "url": "https://sepolia.arbiscan.io/tx/0x8a7eb39ca65f07308e5b8040ffb38e6f32caae2c9255f30fe83eeb0e21cf300e"
+    }
+  ],
+  "result": {
+    "status": "settled",
+    "summary": "Settled without a price: nothing was sold. The vault is unlocked.",
+    "seriesId": "60387876126796414759207844627438896528570866338752048007087622752402010456158",
+    "settlementPrice": null,
+    "payout": "0 USDG",
+    "premium": "0",
+    "fee": "0",
+    "settledBy": "agent"
+  },
+  "trackRecord": {
+    "agentId": "1",
+    "status": "Active",
+    "active": true,
+    "accepted": 23,
+    "rejected": 1,
+    "strikes": 1,
+    "maxStrikes": 3,
+    "bond": "50",
+    "settledEpochs": 23,
+    "cumulativePnl": "-23.094564",
+    "claimableFees": "0"
+  },
+  "anchor": {
+    "contract": "0x60E947b8d2c2C34b95d88d02F0A06AeFb6Ccd04C",
+    "recordHash": "0xc03b81ee8d2edf6dd63156a03ff97d2c509f82e0747c9f530ad1bd3219e246a0",
+    "uri": "https://github.com/Prashant-thakur77/Strike/blob/main/docs/agent-log/arbitrum-sepolia/2026-12-18-sTSLA-CSP.json",
+    "epoch": 12,
+    "txHash": "0x8a7eb39ca65f07308e5b8040ffb38e6f32caae2c9255f30fe83eeb0e21cf300e"
+  }
+}
