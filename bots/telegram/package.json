@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "@strike/sdk": "workspace:*",
-    "tsx": "^4.23.15",
-    "viem": "^2.56.9"
+    "tsx": "^4.23.16",
+    "viem": "^2.58.14"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
-    "vitest": "^5.0.2"
+    "vitest": "^5.1.2"
   }
 }
